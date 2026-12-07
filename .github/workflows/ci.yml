@@ -1,0 +1,75 @@
+name: Sentinel QE CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  qe-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Node & Playwright browsers
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium firefox
+
+      - name: Static checks (TypeScript + Ruff)
+        run: |
+          npx tsc --noEmit
+          ruff check sut ai_qe perf
+
+      - name: Run Pytest unit & chaos verification suite
+        run: pytest ai_qe/tests -v
+
+      - name: Start SUT and run Playwright E2E, API, DB & A11y suites
+        run: |
+          uvicorn sut.app:app --host 127.0.0.1 --port 8000 --log-level warning &
+          SUT_PID=$!
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8000/health > /dev/null; then break; fi
+            sleep 0.5
+          done
+          SKIP_WEBSERVER=1 BASE_URL=http://127.0.0.1:8000 npx playwright test
+          python perf/run_load_check.py --base-url http://127.0.0.1:8000
+          kill $SUT_PID || true
+
+      - name: Run Chaos Fault-Injection & Agentic RCA Demo
+        run: python -m ai_qe.run_chaos_demo
+
+      - name: Generate AI Risk-Based Test Plan & Export Dashboard Metrics
+        run: |
+          python -m ai_qe.spec_to_tests
+          python -m ai_qe.export_dashboard
+
+      - name: Upload Playwright & Agentic RCA artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-qe-reports
+          path: |
+            reports/
+            docs/data/qe_metrics.json
+            logs/
+          retention-days: 14

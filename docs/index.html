@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentinel QE Framework — Observability Dashboard</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="logo">SQ</span>
+        <div>
+          <h1>Sentinel QE Observability</h1>
+          <p class="subtitle">Multi-Layer Playwright, Pytest, Load SLA &amp; Agentic RCA Telemetry</p>
+        </div>
+      </div>
+      <div class="meta-pill" id="generated-at">Loading metrics...</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpi-grid" aria-label="Key Quality Metrics">
+      <article class="kpi-card">
+        <span class="kpi-label">Overall Pass Rate</span>
+        <strong class="kpi-value" id="kpi-pass-rate">--%</strong>
+        <span class="kpi-sub" id="kpi-pass-sub">Waiting for data</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Total Automated Checks</span>
+        <strong class="kpi-value" id="kpi-total-checks">--</strong>
+        <span class="kpi-sub" id="kpi-checks-sub">Playwright + Pytest</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">p95 API Latency</span>
+        <strong class="kpi-value" id="kpi-p95">-- ms</strong>
+        <span class="kpi-sub" id="kpi-sla-sub">SLA &lt; 250ms</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Chaos Defects Diagnosed</span>
+        <strong class="kpi-value" id="kpi-chaos">--</strong>
+        <span class="kpi-sub" id="kpi-chaos-sub">Agentic RCA Verified</span>
+      </article>
+    </section>
+
+    <section class="two-col">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Coverage by Test Layer</h2>
+          <span class="pill" id="browser-summary">Chromium + Firefox</span>
+        </div>
+        <div id="layer-bars" class="layer-bars"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Concurrent Load Test Summary</h2>
+          <span class="pill" id="perf-rps">-- RPS</span>
+        </div>
+        <div id="perf-stats" class="perf-stats"></div>
+        <table class="data-table" aria-label="Endpoint Latency Breakdown">
+          <thead>
+            <tr>
+              <th>Endpoint</th>
+              <th>Count</th>
+              <th>p50</th>
+              <th>p95</th>
+              <th>p99</th>
+            </tr>
+          </thead>
+          <tbody id="perf-endpoints-body"></tbody>
+        </table>
+      </article>
+    </section>
+
+    <section class="panel rca-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Interactive Agentic AI RCA Incident Viewer</h2>
+          <p class="subtitle">Controlled fault-injection defects caught by Playwright &amp; correlated via X-Request-ID, logs, and SQLite checks.</p>
+        </div>
+        <div id="incident-tabs" class="incident-tabs" role="tablist"></div>
+      </div>
+      <div id="incident-detail" class="incident-detail"></div>
+    </section>
+  </main>
+
+  <script src="./dashboard.js" defer></script>
+</body>
+</html>

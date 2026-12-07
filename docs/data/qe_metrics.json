@@ -1,0 +1,257 @@
+{
+  "generated_at": "2026-12-07T11:57:17.936384+00:00",
+  "overview": {
+    "total_automated_checks": 34,
+    "total_passed": 34,
+    "overall_pass_rate_pct": 100.0,
+    "p95_latency_ms": 138.58,
+    "perf_sla_passed": true,
+    "chaos_defects_diagnosed": 2
+  },
+  "playwright": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 100.0,
+    "duration_ms": 16602.0,
+    "by_layer": {
+      "e2e": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "avg_duration_ms": 652.2
+      },
+      "api": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "avg_duration_ms": 156.1
+      },
+      "db": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "avg_duration_ms": 1008.8
+      },
+      "a11y": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "avg_duration_ms": 1881.8
+      },
+      "negative": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "avg_duration_ms": 323.8
+      }
+    },
+    "by_project": {
+      "chromium": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0
+      },
+      "firefox": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0
+      }
+    }
+  },
+  "pytest": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "exit_status": 0
+  },
+  "performance": {
+    "generated_at": "2026-12-07T11:57:11.663307+00:00",
+    "target_url": "http://127.0.0.1:8000",
+    "virtual_users": 20,
+    "iterations_per_vu": 3,
+    "total_requests": 200,
+    "failed_requests": 0,
+    "error_rate_pct": 0.0,
+    "duration_s": 1.137,
+    "rps": 175.87,
+    "latency_ms": {
+      "min": 4.08,
+      "mean": 63.51,
+      "p50": 55.3,
+      "p95": 138.58,
+      "p99": 164.26,
+      "max": 186.06
+    },
+    "sla": {
+      "p95_threshold_ms": 250.0,
+      "max_error_rate_pct": 1.0,
+      "passed": true
+    },
+    "endpoints": {
+      "DELETE /api/bookings/{id}": {
+        "count": 60,
+        "failed": 0,
+        "p50_ms": 58.12,
+        "p95_ms": 142.39,
+        "p99_ms": 171.8
+      },
+      "GET /api/items": {
+        "count": 60,
+        "failed": 0,
+        "p50_ms": 48.33,
+        "p95_ms": 140.95,
+        "p99_ms": 155.74
+      },
+      "POST /api/auth/login": {
+        "count": 20,
+        "failed": 0,
+        "p50_ms": 55.71,
+        "p95_ms": 100.32,
+        "p99_ms": 108.94
+      },
+      "POST /api/bookings": {
+        "count": 60,
+        "failed": 0,
+        "p50_ms": 57.56,
+        "p95_ms": 110.68,
+        "p99_ms": 147.27
+      }
+    }
+  },
+  "chaos_rca": {
+    "generated_at": "2026-12-07T11:57:17.435930+00:00",
+    "scenarios_verified": 2,
+    "all_verified": true,
+    "scenarios": [
+      {
+        "chaos_mode": "db_inventory_leak",
+        "expected_classification": "DB_INTEGRITY_BUG",
+        "actual_classification": "DB_INTEGRITY_BUG",
+        "verified": true,
+        "playwright_exit_code": 1,
+        "incident": {
+          "ticket_title": "[CRITICAL] DB_INTEGRITY_BUG: POST/GET/DELETE /api/bookings validates contract, atomic DB inventory, and audit logs @smoke @api @db @regression",
+          "classification": "DB_INTEGRITY_BUG",
+          "severity": "CRITICAL",
+          "triage_mode": "deterministic_rules",
+          "test": {
+            "name": "POST/GET/DELETE /api/bookings validates contract, atomic DB inventory, and audit logs @smoke @api @db @regression",
+            "full_title": "api\\bookings-api.spec.ts > Bookings REST API Contract, Auth, DB & SLA Suite > POST/GET/DELETE /api/bookings validates contract, atomic DB inventory, and audit logs @smoke @api @db @regression",
+            "file": "api/bookings-api.spec.ts",
+            "line": 88,
+            "project": "chromium"
+          },
+          "correlation": {
+            "request_ids": [
+              "req-f415e3dbf96c",
+              "req-eba342f4f0b7",
+              "req-67544520cbb2",
+              "req-e3bba4d2849f",
+              "req-d7b40905584a"
+            ],
+            "primary_request_id": "req-eba342f4f0b7",
+            "matched_log_count": 6,
+            "error_log_count": 1,
+            "detected_chaos_modes": [
+              "db_inventory_leak"
+            ],
+            "sample_log_errors": [
+              {
+                "request_id": "req-eba342f4f0b7",
+                "level": "WARNING",
+                "event": "chaos_inventory_leak_injected",
+                "status_code": null,
+                "error": "ChaosFault[db_inventory_leak]: Skipped atomic available_seats decrement"
+              }
+            ]
+          },
+          "database_state": {
+            "healthy": false,
+            "anomalies": [
+              "available_seats exceeds total_seats on 1 item(s)",
+              "Inventory seat count mismatch (confirmed seats != total - available) on 1 item(s)"
+            ],
+            "inventory_mismatches": [
+              {
+                "id": 4,
+                "sku": "RAIL-PAR-NCE-401",
+                "title": "Paris Gare de Lyon to Nice TGV",
+                "total_seats": 40,
+                "available_seats": 42,
+                "confirmed_seats": 0
+              }
+            ]
+          },
+          "root_cause_summary": "SQLite persistence consistency violated after booking transaction: available_seats exceeds total_seats on 1 item(s); Inventory seat count mismatch (confirmed seats != total - available) on 1 item(s)",
+          "recommended_actions": [
+            "Audit BEGIN IMMEDIATE transaction in sut/app.py create_booking() to ensure inventory_items.available_seats updates atomically with bookings insert.",
+            "Reconcile affected inventory_items rows and verify audit_logs parity."
+          ],
+          "error_excerpt": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m38\u001b[39m\nReceived: \u001b[31m40\u001b[39m\n\n  114 |     // Verify DB seat decrement and audit log\n  115 |     const afterCreateItem = dbVerifier.getItemById(targetItemId);\n> 116 |     expect(afterCreateItem!.available_seats).toBe(initialSeats - 2);\n      |                                              ^\n  117 |     const auditsAfterCreate = dbVerifier.getAuditLogs('booking', created.id);\n  118 |     expect(auditsAfterCreate.some((a) => a.action === 'BOOKING_CREATED' && a.requ"
+        }
+      },
+      {
+        "chaos_mode": "checkout_500",
+        "expected_classification": "BACKEND_500_REGRESSION",
+        "actual_classification": "BACKEND_500_REGRESSION",
+        "verified": true,
+        "playwright_exit_code": 1,
+        "incident": {
+          "ticket_title": "[CRITICAL] BACKEND_500_REGRESSION: POST/GET/DELETE /api/bookings validates contract, atomic DB inventory, and audit logs @smoke @api @db @regression",
+          "classification": "BACKEND_500_REGRESSION",
+          "severity": "CRITICAL",
+          "triage_mode": "deterministic_rules",
+          "test": {
+            "name": "POST/GET/DELETE /api/bookings validates contract, atomic DB inventory, and audit logs @smoke @api @db @regression",
+            "full_title": "api\\bookings-api.spec.ts > Bookings REST API Contract, Auth, DB & SLA Suite > POST/GET/DELETE /api/bookings validates contract, atomic DB inventory, and audit logs @smoke @api @db @regression",
+            "file": "api/bookings-api.spec.ts",
+            "line": 88,
+            "project": "chromium"
+          },
+          "correlation": {
+            "request_ids": [
+              "req-7018db983e62",
+              "req-e3af0f9f288e"
+            ],
+            "primary_request_id": "req-e3af0f9f288e",
+            "matched_log_count": 3,
+            "error_log_count": 2,
+            "detected_chaos_modes": [
+              "checkout_500"
+            ],
+            "sample_log_errors": [
+              {
+                "request_id": "req-e3af0f9f288e",
+                "level": "ERROR",
+                "event": "checkout_failure",
+                "status_code": 500,
+                "error": "RuntimeError: ChaosFault[checkout_500]: Downstream reservation settlement service timed out during commit"
+              },
+              {
+                "request_id": "req-e3af0f9f288e",
+                "level": "ERROR",
+                "event": "http_request",
+                "status_code": 500,
+                "error": null
+              }
+            ]
+          },
+          "database_state": {
+            "healthy": true,
+            "anomalies": [],
+            "inventory_mismatches": []
+          },
+          "root_cause_summary": "Checkout/reservation endpoint returned HTTP 500 due to an unhandled server exception or downstream settlement failure.",
+          "recommended_actions": [
+            "Inspect exception stack trace in logs/app.jsonl correlated via X-Request-ID.",
+            "Verify CHAOS_MODE / settlement dependency health and add circuit-breaker + regression test."
+          ],
+          "error_excerpt": "Error: Unexpected status (Request-ID: req-e3af0f9f288e)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m500\u001b[39m\n\n  107 |\n  108 |     const createRes = await apiClient.createBooking(payload);\n> 109 |     expect(createRes.status, `Unexpected status (Request-ID: ${createRes.requestId})`).toBe(201);\n      |                                                                                        ^\n  110 |     expect(createRes.durationMs).toBeLessThan(250);\n  111 |     const created = BookingSchema."
+        }
+      }
+    ]
+  }
+}

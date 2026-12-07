@@ -1,0 +1,25 @@
+services:
+  sut:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - CHAOS_MODE=none
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.51.1-jammy
+    working_dir: /work
+    depends_on:
+      sut:
+        condition: service_healthy
+    environment:
+      - BASE_URL=http://sut:8000
+      - SKIP_WEBSERVER=1
+    volumes:
+      - .:/work
+    command: sh -c "npm ci && npx playwright test"
