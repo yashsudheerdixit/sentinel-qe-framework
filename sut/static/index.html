@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentinel Travel — Booking &amp; Reservations</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="app-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">SQ</span>
+        <div>
+          <h1 class="brand-title">Sentinel Travel</h1>
+          <p class="brand-subtitle">Booking &amp; Inventory Platform</p>
+        </div>
+      </div>
+
+      <nav id="main-nav" class="main-nav" aria-label="Primary navigation" hidden>
+        <button
+          type="button"
+          id="nav-catalog"
+          data-testid="nav-catalog"
+          class="nav-btn active"
+          aria-current="page"
+        >
+          Catalog
+        </button>
+        <button
+          type="button"
+          id="nav-bookings"
+          data-testid="nav-bookings"
+          class="nav-btn"
+        >
+          My Bookings
+        </button>
+        <div class="user-pill" data-testid="user-badge" id="user-badge"></div>
+        <button
+          type="button"
+          id="logout-btn"
+          data-testid="logout-btn"
+          class="btn btn-secondary"
+        >
+          Sign Out
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" role="main">
+    <div
+      id="toast-notification"
+      data-testid="toast-notification"
+      class="toast"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></div>
+
+    <!-- Login View -->
+    <section id="login-view" data-testid="login-view" class="card login-card" aria-labelledby="login-heading">
+      <h2 id="login-heading">Sign in to Sentinel Travel</h2>
+      <p class="muted">Access live flight, rail, package, and lounge inventory.</p>
+
+      <div
+        id="login-error"
+        data-testid="login-error"
+        class="alert alert-error"
+        role="alert"
+        hidden
+      ></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-username">Username or Email</label>
+          <input
+            id="login-username"
+            data-testid="login-username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            required
+            placeholder="alice"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input
+            id="login-password"
+            data-testid="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            placeholder="Enter password"
+          >
+        </div>
+
+        <button type="submit" id="login-submit" data-testid="login-submit" class="btn btn-primary btn-block">
+          Sign In
+        </button>
+      </form>
+
+      <p class="demo-hint">
+        Demo user: <code>alice</code> / <code>SentinelPass123!</code>
+      </p>
+    </section>
+
+    <!-- Catalog View -->
+    <section id="catalog-view" data-testid="catalog-view" aria-labelledby="catalog-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="catalog-heading">Travel Inventory Catalog</h2>
+          <p class="muted">Search routes and packages with real-time seat inventory.</p>
+        </div>
+      </div>
+
+      <div class="filters-bar card" role="search" aria-label="Filter inventory">
+        <div class="filter-field filter-search">
+          <label for="search-input">Search routes or SKU</label>
+          <input
+            id="search-input"
+            data-testid="search-input"
+            type="search"
+            placeholder="e.g. Frankfurt, TGV, BLR, FLT-BLR"
+          >
+        </div>
+
+        <div class="filter-field">
+          <label for="category-filter">Category</label>
+          <select id="category-filter" data-testid="category-filter">
+            <option value="ALL">All Categories</option>
+            <option value="FLIGHT">Flights</option>
+            <option value="RAIL">Rail</option>
+            <option value="PACKAGE">Packages</option>
+            <option value="LOUNGE">Lounges</option>
+          </select>
+        </div>
+
+        <div class="filter-field filter-checkbox">
+          <label class="checkbox-label" for="available-only-checkbox">
+            <input
+              id="available-only-checkbox"
+              data-testid="available-only-checkbox"
+              type="checkbox"
+            >
+            <span>Available seats only</span>
+          </label>
+        </div>
+      </div>
+
+      <div
+        id="catalog-error"
+        data-testid="catalog-error"
+        class="alert alert-error"
+        role="alert"
+        hidden
+      ></div>
+
+      <div id="catalog-grid" data-testid="catalog-grid" class="catalog-grid"></div>
+    </section>
+
+    <!-- My Bookings View -->
+    <section id="bookings-view" data-testid="bookings-view" aria-labelledby="bookings-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="bookings-heading">My Bookings</h2>
+          <p class="muted">Manage active reservations or cancel to restore seats.</p>
+        </div>
+        <button type="button" id="refresh-bookings-btn" data-testid="refresh-bookings-btn" class="btn btn-secondary">
+          Refresh
+        </button>
+      </div>
+
+      <div
+        id="bookings-error"
+        data-testid="bookings-error"
+        class="alert alert-error"
+        role="alert"
+        hidden
+      ></div>
+
+      <div id="bookings-list" data-testid="bookings-list" class="bookings-list"></div>
+    </section>
+  </main>
+
+  <!-- Booking Checkout Modal -->
+  <div
+    id="booking-modal-backdrop"
+    class="modal-backdrop"
+    hidden
+  >
+    <div
+      id="booking-modal"
+      data-testid="booking-modal"
+      class="modal card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-header">
+        <h2 id="modal-title">Complete Reservation</h2>
+        <button
+          type="button"
+          id="close-modal-btn"
+          data-testid="close-modal-btn"
+          class="btn btn-secondary btn-sm"
+          aria-label="Close reservation dialog"
+        >
+          Close
+        </button>
+      </div>
+
+      <p id="modal-item-summary" data-testid="modal-item-summary" class="muted"></p>
+
+      <div
+        id="booking-error"
+        data-testid="booking-error"
+        class="alert alert-error"
+        role="alert"
+        hidden
+      ></div>
+
+      <form id="booking-form" novalidate>
+        <div class="form-group">
+          <label for="passenger-name-input">Lead Passenger Name</label>
+          <input
+            id="passenger-name-input"
+            data-testid="passenger-name-input"
+            name="passenger_name"
+            type="text"
+            required
+            minlength="2"
+            placeholder="Alice Mercer"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="seats-input">Number of Seats (1–10)</label>
+          <input
+            id="seats-input"
+            data-testid="seats-input"
+            name="seats"
+            type="number"
+            min="1"
+            max="10"
+            value="1"
+            required
+          >
+        </div>
+
+        <div class="modal-total" id="modal-total" data-testid="modal-total"></div>
+
+        <div class="modal-actions">
+          <button
+            type="button"
+            id="cancel-modal-btn"
+            data-testid="cancel-modal-btn"
+            class="btn btn-secondary"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            id="confirm-booking-btn"
+            data-testid="confirm-booking-btn"
+            class="btn btn-primary"
+          >
+            Confirm Booking
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

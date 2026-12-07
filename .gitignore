@@ -1,0 +1,12 @@
+.venv/
+node_modules/
+/data/
+/logs/
+/reports/
+/test-results/
+/playwright-report/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
