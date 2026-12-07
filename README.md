@@ -1,5 +1,10 @@
 # Sentinel QE Framework (`sentinel-qe-framework`)
 
+[![Sentinel QE CI](https://github.com/yashsudheerdixit/sentinel-qe-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/yashsudheerdixit/sentinel-qe-framework/actions/workflows/ci.yml)
+[![Live QE Dashboard](https://img.shields.io/badge/Live_QE_Dashboard-GitHub_Pages-38bdf8?style=flat)](https://yashsudheerdixit.github.io/sentinel-qe-framework/)
+
+> **Live QE Observability Dashboard:** https://yashsudheerdixit.github.io/sentinel-qe-framework/
+
 A self-contained, deterministic **Quality Engineering & SDET Automation Platform** combining a realistic **Booking & Reservations System Under Test (FastAPI + SQLite + Accessible Web UI)** with a **TypeScript Playwright POM Framework**, **SQLite side-effect verification**, **WCAG 2.1 AA accessibility checks**, **concurrent Python & k6 load testing**, and an **Agentic AI Root-Cause Analysis (RCA) & Risk-Based Test Design pipeline**.
 
 Zero reliance on external demo websites or paid API keys: every test suite, load check, chaos RCA demo, and CI gate runs deterministically offline/headless across Linux, Windows, and macOS.
