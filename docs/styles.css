@@ -88,6 +88,23 @@ h2 {
   color: var(--muted);
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.meta-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.meta-link:hover {
+  border-color: var(--accent);
+}
+
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

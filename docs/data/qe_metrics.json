@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-07T11:57:17.936384+00:00",
+  "generated_at": "2026-12-11T22:18:35.860494+00:00",
   "overview": {
     "total_automated_checks": 34,
     "total_passed": 34,
     "overall_pass_rate_pct": 100.0,
-    "p95_latency_ms": 138.58,
+    "p95_latency_ms": 109.16,
     "perf_sla_passed": true,
     "chaos_defects_diagnosed": 2
   },
@@ -68,22 +68,22 @@
     "exit_status": 0
   },
   "performance": {
-    "generated_at": "2026-12-07T11:57:11.663307+00:00",
+    "generated_at": "2026-12-11T22:18:29.378203+00:00",
     "target_url": "http://127.0.0.1:8000",
     "virtual_users": 20,
     "iterations_per_vu": 3,
     "total_requests": 200,
     "failed_requests": 0,
     "error_rate_pct": 0.0,
-    "duration_s": 1.137,
-    "rps": 175.87,
+    "duration_s": 1.056,
+    "rps": 189.44,
     "latency_ms": {
-      "min": 4.08,
-      "mean": 63.51,
-      "p50": 55.3,
-      "p95": 138.58,
-      "p99": 164.26,
-      "max": 186.06
+      "min": 3.67,
+      "mean": 53.89,
+      "p50": 51.67,
+      "p95": 109.16,
+      "p99": 133.94,
+      "max": 138.46
     },
     "sla": {
       "p95_threshold_ms": 250.0,
@@ -94,35 +94,35 @@
       "DELETE /api/bookings/{id}": {
         "count": 60,
         "failed": 0,
-        "p50_ms": 58.12,
-        "p95_ms": 142.39,
-        "p99_ms": 171.8
+        "p50_ms": 53.94,
+        "p95_ms": 86.54,
+        "p99_ms": 111.87
       },
       "GET /api/items": {
         "count": 60,
         "failed": 0,
-        "p50_ms": 48.33,
-        "p95_ms": 140.95,
-        "p99_ms": 155.74
+        "p50_ms": 53.46,
+        "p95_ms": 114.59,
+        "p99_ms": 122.65
       },
       "POST /api/auth/login": {
         "count": 20,
         "failed": 0,
-        "p50_ms": 55.71,
-        "p95_ms": 100.32,
-        "p99_ms": 108.94
+        "p50_ms": 41.13,
+        "p95_ms": 65.23,
+        "p99_ms": 79.06
       },
       "POST /api/bookings": {
         "count": 60,
         "failed": 0,
-        "p50_ms": 57.56,
-        "p95_ms": 110.68,
-        "p99_ms": 147.27
+        "p50_ms": 50.36,
+        "p95_ms": 128.96,
+        "p99_ms": 135.85
       }
     }
   },
   "chaos_rca": {
-    "generated_at": "2026-12-07T11:57:17.435930+00:00",
+    "generated_at": "2026-12-11T22:18:35.377383+00:00",
     "scenarios_verified": 2,
     "all_verified": true,
     "scenarios": [
@@ -146,13 +146,13 @@
           },
           "correlation": {
             "request_ids": [
-              "req-f415e3dbf96c",
-              "req-eba342f4f0b7",
-              "req-67544520cbb2",
-              "req-e3bba4d2849f",
-              "req-d7b40905584a"
+              "req-b33990aa050d",
+              "req-2bdd991b2c26",
+              "req-949edb66c136",
+              "req-1bc94d2d36fa",
+              "req-9fa9e4efb300"
             ],
-            "primary_request_id": "req-eba342f4f0b7",
+            "primary_request_id": "req-2bdd991b2c26",
             "matched_log_count": 6,
             "error_log_count": 1,
             "detected_chaos_modes": [
@@ -160,7 +160,7 @@
             ],
             "sample_log_errors": [
               {
-                "request_id": "req-eba342f4f0b7",
+                "request_id": "req-2bdd991b2c26",
                 "level": "WARNING",
                 "event": "chaos_inventory_leak_injected",
                 "status_code": null,
@@ -213,10 +213,10 @@
           },
           "correlation": {
             "request_ids": [
-              "req-7018db983e62",
-              "req-e3af0f9f288e"
+              "req-92b35fd720cb",
+              "req-03deebb2ab20"
             ],
-            "primary_request_id": "req-e3af0f9f288e",
+            "primary_request_id": "req-03deebb2ab20",
             "matched_log_count": 3,
             "error_log_count": 2,
             "detected_chaos_modes": [
@@ -224,14 +224,14 @@
             ],
             "sample_log_errors": [
               {
-                "request_id": "req-e3af0f9f288e",
+                "request_id": "req-03deebb2ab20",
                 "level": "ERROR",
                 "event": "checkout_failure",
                 "status_code": 500,
                 "error": "RuntimeError: ChaosFault[checkout_500]: Downstream reservation settlement service timed out during commit"
               },
               {
-                "request_id": "req-e3af0f9f288e",
+                "request_id": "req-03deebb2ab20",
                 "level": "ERROR",
                 "event": "http_request",
                 "status_code": 500,
@@ -249,7 +249,7 @@
             "Inspect exception stack trace in logs/app.jsonl correlated via X-Request-ID.",
             "Verify CHAOS_MODE / settlement dependency health and add circuit-breaker + regression test."
           ],
-          "error_excerpt": "Error: Unexpected status (Request-ID: req-e3af0f9f288e)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m500\u001b[39m\n\n  107 |\n  108 |     const createRes = await apiClient.createBooking(payload);\n> 109 |     expect(createRes.status, `Unexpected status (Request-ID: ${createRes.requestId})`).toBe(201);\n      |                                                                                        ^\n  110 |     expect(createRes.durationMs).toBeLessThan(250);\n  111 |     const created = BookingSchema."
+          "error_excerpt": "Error: Unexpected status (Request-ID: req-03deebb2ab20)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m500\u001b[39m\n\n  107 |\n  108 |     const createRes = await apiClient.createBooking(payload);\n> 109 |     expect(createRes.status, `Unexpected status (Request-ID: ${createRes.requestId})`).toBe(201);\n      |                                                                                        ^\n  110 |     expect(createRes.durationMs).toBeLessThan(250);\n  111 |     const created = BookingSchema."
         }
       }
     ]
