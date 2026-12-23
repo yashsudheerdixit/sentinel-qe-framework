@@ -2,6 +2,8 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 
 const BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:8000';
+const TEST_USER = __ENV.TEST_USER || 'alice';
+const TEST_PASSWORD = __ENV.TEST_PASSWORD || '';
 
 export const options = {
   stages: [
@@ -18,7 +20,7 @@ export const options = {
 export default function () {
   const loginRes = http.post(
     `${BASE_URL}/api/auth/login`,
-    JSON.stringify({ username: 'alice', password: 'SentinelPass123!' }),
+    JSON.stringify({ username: TEST_USER, password: TEST_PASSWORD }),
     { headers: { 'Content-Type': 'application/json' } }
   );
   check(loginRes, { 'login status is 200': (r) => r.status === 200 });
